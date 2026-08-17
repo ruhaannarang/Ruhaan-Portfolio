@@ -371,6 +371,20 @@ gsap.fromTo("#firstProject",
     }
   })
 
+  gsap.fromTo("#eighthProject",
+  {x:"-90%",opacity:"0"},
+  {
+    x:"0",opacity:"1",
+    duration:"2",
+    scrollTrigger:{
+      trigger:"#eighthProject",
+      scrub:1,
+      start:"top 90%",
+      end:"top 30%",
+      toggleActions:"restart reset restart reset"
+    }
+  })
+
   gsap.fromTo("#thirdProject",
   {x:"90%",opacity:"0"},
   {
