@@ -721,7 +721,46 @@ a {
     padding: 5px;
     margin: 5px 0 50px 0;
 }
+.github-contributions{
+    color: white;
+    font-weight: 400;
+}
+#contribution-grid {
+    display: grid;
+    grid-template-columns: repeat(53, 12px);
+    grid-auto-rows: 12px;
+    gap: 4px;
+    color: white;
+    overflow-x: auto;
+    padding: 10px;
+}
 
+.contribution-day {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    color: white;
+    background-color: #252b34;
+}
+
+
+/* Contribution levels */
+
+.contribution-day[data-intensity="1"] {
+    background-color: #0e4429;
+}
+
+.contribution-day[data-intensity="2"] {
+    background-color: #006d32;
+}
+
+.contribution-day[data-intensity="3"] {
+    background-color: #26a641;
+}
+
+.contribution-day[data-intensity="4"] {
+    background-color: #39d353;
+}
 .gridcont {
     display: flex;
     justify-content: center;

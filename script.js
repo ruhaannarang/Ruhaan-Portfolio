@@ -443,4 +443,68 @@ gsap.fromTo(".socials",
       toggleActions:"restart reset restart reset"
     }
   })
-  
+  const username = "ruhaannarang";
+
+const grid = document.getElementById("contribution-grid");
+const totalText = document.getElementById("github-total");
+
+async function loadGitHubContributions() {
+    try {
+        const response = await fetch(
+            `https://github-contributions.vercel.app/api/v1/${username}`
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch GitHub contributions");
+        }
+
+        const data = await response.json();
+
+        console.log("GitHub contribution data:", data);
+
+        // Show total contributions
+        totalText.textContent =
+            `${data.total} contributions in the last year`;
+
+        // Clear existing grid
+        grid.innerHTML = "";
+
+        // Create contribution cells
+        data.contributions.forEach(day => {
+            const cell = document.createElement("div");
+
+            cell.classList.add("contribution-day");
+
+            // GitHub-style intensity
+            cell.dataset.intensity = day.intensity;
+
+            // Tooltip
+            cell.title =
+                `${day.count} contributions on ${formatDate(day.date)}`;
+
+            grid.appendChild(cell);
+        });
+
+    } catch (error) {
+        console.error("GitHub contribution error:", error);
+
+        totalText.textContent =
+            "Unable to load GitHub contributions.";
+    }
+}
+
+
+// Convert 2026-09-15 → September 15, 2026
+function formatDate(dateString) {
+    const date = new Date(dateString);
+
+    return date.toLocaleDateString("en-US", {
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+    });
+}
+
+
+// Run the function
+loadGitHubContributions();
